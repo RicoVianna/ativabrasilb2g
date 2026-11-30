@@ -113,15 +113,15 @@
                 
                 <!-- Esquerda: Logotipo e Subtítulo -->
                 <div class="flex-shrink-0 flex flex-col justify-center">
-                    <span class="font-heading font-bold text-2xl text-navy tracking-tight leading-none">
+                    <a href="index.html" class="font-heading font-bold text-2xl text-navy tracking-tight leading-none">
                         Ativa Brasil
-                    </span>
+                    </a>
                     <span class="text-[10px] md:text-xs text-slate-500 font-medium tracking-wider uppercase mt-1">
                         Soluções B2G & Capacitação Estratégica
                     </span>
                 </div>
 
-                <!-- Centro: Links de Navegação -->
+                <!-- Centro: Links de Navegação (Desktop) -->
                 <nav class="hidden md:flex space-x-8">
                     <a href="#inicio" class="text-slateDark hover:text-emerald font-body text-sm font-medium transition-colors duration-200">Início</a>
                     <a href="#fornecimento-b2g" class="text-slateDark hover:text-emerald font-body text-sm font-medium transition-colors duration-200">Fornecimento B2G</a>
@@ -130,7 +130,7 @@
                     <a href="contato.html" class="text-slateDark hover:text-emerald font-body text-sm font-medium transition-colors duration-200">Contato</a>
                 </nav>
 
-                <!-- Direita: Botões de Ação Dual -->
+                <!-- Direita: Botões de Ação Dual (Desktop) -->
                 <div class="hidden md:flex items-center space-x-4">
                     <a href="#portal-aluno" class="font-body text-sm font-medium text-navy border border-navy px-4 py-2 rounded-md hover:bg-slate-100 transition-colors duration-200">
                         Portal do Aluno
@@ -140,17 +140,81 @@
                     </a>
                 </div>
 
-                <!-- Menu Mobile (Hambúrguer - Placeholder) -->
-                <div class="md:hidden flex items-center">
-                    <button class="text-navy hover:text-emerald focus:outline-none">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
+                <!-- Botão Hambúrguer (Mobile) -->
+                <button id="menu-btn" class="md:hidden relative z-50 w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus:outline-none" aria-label="Abrir menu">
+                    <span class="hamburger-line block w-6 h-0.5 bg-navy transition-all duration-300 origin-center"></span>
+                    <span class="hamburger-line block w-6 h-0.5 bg-navy transition-all duration-300 origin-center"></span>
+                    <span class="hamburger-line block w-6 h-0.5 bg-navy transition-all duration-300 origin-center"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 z-40 bg-navy transform translate-x-full transition-transform duration-300 md:hidden">
+            <div class="flex flex-col items-center justify-center h-full space-y-8 px-6">
+                <a href="#inicio" class="mobile-link font-heading text-2xl text-ice hover:text-emerald font-semibold transition-colors duration-200">Início</a>
+                <a href="#fornecimento-b2g" class="mobile-link font-heading text-2xl text-ice hover:text-emerald font-semibold transition-colors duration-200">Fornecimento B2G</a>
+                <a href="em-breve.html" class="mobile-link font-heading text-2xl text-ice hover:text-emerald font-semibold transition-colors duration-200">Capacitação</a>
+                <a href="sobre.html" class="mobile-link font-heading text-2xl text-ice hover:text-emerald font-semibold transition-colors duration-200">Sobre Nós</a>
+                <a href="contato.html" class="mobile-link font-heading text-2xl text-ice hover:text-emerald font-semibold transition-colors duration-200">Contato</a>
+                
+                <div class="flex flex-col items-center space-y-4 pt-8 w-full max-w-xs">
+                    <a href="#portal-aluno" class="mobile-link w-full text-center font-body text-base font-medium text-ice border border-ice px-6 py-3 rounded-md hover:bg-white/5 transition-colors duration-200">
+                        Portal do Aluno
+                    </a>
+                    <a href="#cotacao-b2g" class="mobile-link w-full text-center font-body text-base font-semibold text-white bg-emerald px-6 py-3 rounded-md hover:bg-emerald-800 transition-colors duration-200 shadow-lg">
+                        Solicitar Cotação B2G
+                    </a>
                 </div>
             </div>
         </div>
     </header>
+
+    <!-- Script do Menu Mobile (pode ficar logo após o header) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerLines = document.querySelectorAll('.hamburger-line');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                
+                if (isMenuOpen) {
+                    // Abre o menu
+                    mobileMenu.classList.remove('translate-x-full');
+                    mobileMenu.classList.add('translate-x-0');
+                    // Anima as 3 linhas virando X
+                    hamburgerLines[0].classList.add('rotate-45', 'translate-y-2');
+                    hamburgerLines[1].classList.add('opacity-0');
+                    hamburgerLines[2].classList.add('-rotate-45', '-translate-y-2');
+                    // Bloqueia o scroll do body
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    // Fecha o menu
+                    mobileMenu.classList.remove('translate-x-0');
+                    mobileMenu.classList.add('translate-x-full');
+                    // Restaura as 3 linhas
+                    hamburgerLines[0].classList.remove('rotate-45', 'translate-y-2');
+                    hamburgerLines[1].classList.remove('opacity-0');
+                    hamburgerLines[2].classList.remove('-rotate-45', '-translate-y-2');
+                    // Libera o scroll do body
+                    document.body.style.overflow = '';
+                }
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+
+            // Fecha o menu ao clicar em qualquer link
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (isMenuOpen) toggleMenu();
+                });
+            });
+        });
+    </script>
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main id="main-content" class="opacity-0 transition-opacity duration-700 ease-in-out">
