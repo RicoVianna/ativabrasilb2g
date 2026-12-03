@@ -16,3 +16,6 @@ yarn-error.log*
 
 # Dependências (caso instale algo via npm no futuro, embora seja estático)
 node_modules/
+
+# Pasta de assinaturas no card do e-mail
+assinaturas-email/
